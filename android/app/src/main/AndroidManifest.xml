@@ -1,12 +1,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.webview_desa">
+    package="com.skblabs.digitalinbanjarsari">
 
     <!-- Izinkan akses internet -->
     <uses-permission android:name="android.permission.INTERNET"/>
 
     <application
         android:name="${applicationName}"
-        android:label="Desa Dayeuhmanggung"
+        android:label="Desa Banjarsari"
         android:icon="@mipmap/ic_launcher"
         android:usesCleartextTraffic="true">
 

@@ -33,7 +33,7 @@ class _WebViewPageState extends State<WebViewPage> {
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..loadRequest(
-        Uri.parse('https://dayeuhmanggung-garut.digitalindesa.id'),
+        Uri.parse('https://banjarsari-garut.digitalindesa.id/'),
       );
   }
 

@@ -23,9 +23,7 @@ if (flutterVersionName == null) {
 }
 
 android {
-    namespace "com.example.webview_desa"
-    
-    // GANTI ini dari flutter.compileSdkVersion menjadi angka langsung
+    namespace "com.skblabs.digitalinbanjarsari"
     compileSdkVersion 34
     ndkVersion flutter.ndkVersion
 
@@ -43,19 +41,30 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.example.webview_desa"
-        minSdkVersion flutter.minSdkVersion
-
-        // GANTI ini dari flutter.targetSdkVersion menjadi angka langsung
+        applicationId "com.skblabs.digitalinbanjarsari"
+        minSdkVersion 21
         targetSdkVersion 34
-
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
     }
 
+    signingConfigs {
+        release {
+            storeFile file("banjarsari-key.jks")
+            storePassword "desa12345"
+            keyAlias "my_key_banjarsari"
+            keyPassword "desa12345"
+        }
+    }
+
     buildTypes {
         release {
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.release
+            shrinkResources true
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile(
+                'proguard-android-optimize.txt'),
+                'proguard-rules.pro'
         }
     }
 }
@@ -65,5 +74,5 @@ flutter {
 }
 
 dependencies {
-    // Tidak perlu menambah apa pun di sini untuk webview_flutter
+    // Tidak perlu menambahkan apa pun di sini untuk webview_flutter
 }
