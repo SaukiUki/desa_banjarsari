@@ -1,6 +1,6 @@
-# webview_desa
+# WebView Desa Banjarsari
 
-A new Flutter project.
+A Flutter project to display the village website in a mobile app interface.
 
 ## Getting Started
 
