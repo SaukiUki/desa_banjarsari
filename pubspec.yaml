@@ -1,8 +1,8 @@
 name: desa_banjarsari
-description: "A new Flutter project."
+description: "Aplikasi Desa Banjarsari"
 publish_to: "none"
 
-version: 1.0.0+1
+version: 1.0.8+10
 
 environment:
   sdk: ">=3.2.3 <4.0.0"
@@ -11,7 +11,9 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.2
-  webview_flutter: ^4.0.13
+  flutter_inappwebview: ^6.1.5
+  # webview_flutter: ^4.4.2
+  # versi terbaru & stabil
 
 dev_dependencies:
   flutter_test:

@@ -1,4 +1,4 @@
-package com.skblabs.digitalinbanjarsari
+package com.skblabs.digitalindesabanjarsarigarut
 
 import io.flutter.embedding.android.FlutterActivity
 

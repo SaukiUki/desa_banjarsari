@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:webview_flutter/webview_flutter.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
-void main() {
-  runApp(const MyApp());
-}
+void main() => runApp(const MyApp());
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -25,32 +24,32 @@ class WebViewPage extends StatefulWidget {
 }
 
 class _WebViewPageState extends State<WebViewPage> {
-  late final WebViewController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = WebViewController()
-      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..loadRequest(
-        Uri.parse('https://banjarsari-garut.digitalindesa.id/'),
-      );
-  }
+  late InAppWebViewController _webViewController;
 
   @override
   Widget build(BuildContext context) {
-    // ignore: deprecated_member_use
-    return WillPopScope(
-      onWillPop: () async {
-        if (await _controller.canGoBack()) {
-          _controller.goBack();
-          return false;
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+
+        final canGoBack = await _webViewController.canGoBack();
+        if (canGoBack) {
+          _webViewController.goBack();
+        } else {
+          SystemNavigator.pop(); // ✅ KELUAR APP LANGSUNG
         }
-        return true;
       },
       child: Scaffold(
         body: SafeArea(
-          child: WebViewWidget(controller: _controller),
+          child: InAppWebView(
+            initialUrlRequest: URLRequest(
+              url: WebUri('https://banjarsari-garut.digitalindesa.id/'),
+            ),
+            onWebViewCreated: (controller) {
+              _webViewController = controller;
+            },
+          ),
         ),
       ),
     );

@@ -1,6 +1,6 @@
 plugins {
     id "com.android.application"
-    id "kotlin-android"
+    id "org.jetbrains.kotlin.android"
     id "dev.flutter.flutter-gradle-plugin"
 }
 
@@ -23,27 +23,14 @@ if (flutterVersionName == null) {
 }
 
 android {
-    namespace "com.skblabs.digitalinbanjarsari"
-    compileSdkVersion 34
-    ndkVersion flutter.ndkVersion
-
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
-    }
-
-    kotlinOptions {
-        jvmTarget = '1.8'
-    }
-
-    sourceSets {
-        main.java.srcDirs += 'src/main/kotlin'
-    }
+    namespace "com.skblabs.digitalindesabanjarsarigarut"
+    compileSdkVersion 36 // Android 16
+    ndkVersion "27.0.12077973"
 
     defaultConfig {
-        applicationId "com.skblabs.digitalinbanjarsari"
+        applicationId "com.skblabs.digitalindesabanjarsarigarut"
         minSdkVersion 21
-        targetSdkVersion 34
+        targetSdkVersion 36 // Android 16
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
     }
@@ -52,7 +39,7 @@ android {
         release {
             storeFile file("banjarsari-key.jks")
             storePassword "desa12345"
-            keyAlias "my_key_banjarsari"
+            keyAlias "my_key"
             keyPassword "desa12345"
         }
     }
@@ -62,10 +49,20 @@ android {
             signingConfig signingConfigs.release
             shrinkResources true
             minifyEnabled true
-            proguardFiles getDefaultProguardFile(
-                'proguard-android-optimize.txt'),
-                'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
+        debug {
+            signingConfig signingConfigs.release // supaya bisa run debug di device
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
     }
 }
 
@@ -74,5 +71,5 @@ flutter {
 }
 
 dependencies {
-    // Tidak perlu menambahkan apa pun di sini untuk webview_flutter
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
 }
